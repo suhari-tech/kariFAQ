@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Welcome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-main: #ffffff;
+            --text-muted: #8a8a8a;
+            --accent-1: #00f2fe;
+            --accent-2: #4facfe;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background ambient glow */
+        .ambient-glow {
+            position: absolute;
+            width: 70vw;
+            height: 70vh;
+            background: radial-gradient(circle at center, rgba(79,172,254,0.12) 0%, rgba(0,242,254,0) 60%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            filter: blur(80px);
+            animation: pulse 8s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .container {
+            max-width: 900px;
+            width: 90%;
+            padding: 5rem 4rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8), 
+                        inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .greeting {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--accent-2);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .greeting::before, .greeting::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 1px;
+            background: var(--accent-2);
+            opacity: 0.5;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .bio {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .social-btn {
+            padding: 1.2rem 2.5rem;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 30px -10px rgba(79,172,254,0.2);
+            color: #fff;
+        }
+
+        .social-btn:hover::before {
+            left: 100%;
+        }
+
+        .social-btn.primary {
+            background: linear-gradient(135deg, rgba(0,242,254,0.1), rgba(79,172,254,0.1));
+            border-color: rgba(79,172,254,0.3);
+            color: var(--accent-1);
+        }
+
+        .social-btn.primary:hover {
+            background: linear-gradient(135deg, rgba(0,242,254,0.2), rgba(79,172,254,0.2));
+            border-color: rgba(79,172,254,0.5);
+            box-shadow: 0 15px 30px -10px rgba(79,172,254,0.4);
+            color: #fff;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-tag {
+            padding: 0.6rem 1.4rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Mouse tracker glow effect */
+        .cursor-glow {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 60%);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s ease;
+            opacity: 0;
+            mix-blend-mode: screen;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .container { padding: 3rem 1.5rem; border-radius: 24px; }
+            .social-links { flex-direction: column; }
+            .social-btn { width: 100%; text-align: center; }
+            .ambient-glow { width: 100vw; height: 100vh; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="ambient-glow"></div>
+
+    <div class="container">
+        <div class="header">
+            <span class="greeting">Welcome to my space</span>
+            <h1>I'm <span>Your Name</span><br>Creative Developer.</h1>
+            <p class="bio">
+                デザインとテクノロジーを融合させ、ユーザーの心を動かすデジタル体験を創り出します。<br>
+                モダンなWeb技術と洗練されたUI/UXデザインに情熱を注いでいます。
+            </p>
+        </div>
+
+        <div class="skills">
+            <span class="skill-tag">UI/UX Design</span>
+            <span class="skill-tag">Frontend Development</span>
+            <span class="skill-tag">JavaScript / TypeScript</span>
+            <span class="skill-tag">React / Next.js</span>
+            <span class="skill-tag">Creative Coding</span>
+            <span class="skill-tag">Web Animations</span>
+        </div>
+
+        <div class="social-links">
+            <a href="#" class="social-btn primary">View Projects</a>
+            <a href="#" class="social-btn">Contact Me</a>
+            <a href="#" class="social-btn">GitHub</a>
+        </div>
+    </div>
+
+    <script>
+        // Smooth cursor tracking glow effect
+        const cursorGlow = document.getElementById('cursorGlow');
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let glowX = window.innerWidth / 2;
+        let glowY = window.innerHeight / 2;
+        let isMoving = false;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!isMoving) {
+                cursorGlow.style.opacity = '1';
+                isMoving = true;
+            }
+        });
+
+        document.addEventListener('mouseleave', () => {
+            cursorGlow.style.opacity = '0';
+            isMoving = false;
+        });
+
+        function animate() {
+            // Easing for smooth follow
+            glowX += (mouseX - glowX) * 0.08;
+            glowY += (mouseY - glowY) * 0.08;
+            
+            cursorGlow.style.left = glowX + 'px';
+            cursorGlow.style.top = glowY + 'px';
+            
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+
+        // Staggered animation for skills
+        const tags = document.querySelectorAll('.skill-tag');
+        tags.forEach((tag, index) => {
+            tag.style.opacity = '0';
+            tag.style.transform = 'translateY(15px)';
+            tag.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+            
+            setTimeout(() => {
+                tag.style.opacity = '1';
+                tag.style.transform = 'translateY(0)';
+            }, 1000 + (index * 80)); // Start after main container fades in
+        });
+    </script>
+</body>
+</html>
